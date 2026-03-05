@@ -1,8 +1,10 @@
 import express from "express";
 import dotenv from 'dotenv';
 dotenv.config();
-import AddTask from "../src/routes/addTask.router"
-import GetAllTasks from "../src/routes/getAllTask.router"
+import AddTask from "./routes/addTask.router"
+import GetAllTasks from "./routes/getAllTask.router"
+import DeleteTask from "./routes/deleteTask.router"
+import UpdateTask from "./routes/updateTask.router"
 
 import {  connectToDatabase } from "./config/db";
 
@@ -10,6 +12,16 @@ console.log(" DB url loaded?", process.env.DATABASE_URL ? "yes" : "no");
 
 
 const app = express();
+const cors = require('cors')
+
+
+const corsOptions = {
+      origin : "http://localhost:5173",
+      methods:  ['GET' , 'DELETE' , 'PUT' , 'POST'],
+      credentials: true
+}
+
+app.use(cors(corsOptions))
 
 
 const PORT = 3131;
@@ -25,7 +37,8 @@ app.get('/', (req, res) => {
 
 app.use("/" , AddTask)
 app.use("/" , GetAllTasks)
-
+app.use("/" , DeleteTask)
+app.use("/" , UpdateTask )
 app.listen(PORT, () => {
   console.log(`App is listening at port` , PORT);
 });
