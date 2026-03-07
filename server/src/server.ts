@@ -16,7 +16,7 @@ const cors = require('cors')
 
 
 const corsOptions = {
-      origin : "http://localhost:5173",
+      origin : "https://pern-todo-app-one.vercel.app",
       methods:  ['GET' , 'DELETE' , 'PUT' , 'POST'],
       credentials: true
 }
