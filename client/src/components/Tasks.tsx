@@ -47,9 +47,15 @@ function Tasks() {
              task : taskName,
              description : taskDescription
             })
-               setTasks((prev)=>[...prev, response.data])
+                const newTask = {
+      task_id: response.data.task_id,
+      task_name: response.data.task,
+      task_description: response.data.description
+    }
+               setTasks((prev)=>[...prev, newTask])
         setTaskName("")
         setTaskDescription("")
+        
             
         } catch (err) {
          console.log("error happenned" , err)   
