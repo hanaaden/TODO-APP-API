@@ -23,7 +23,7 @@ function Tasks() {
     }
 
     const fetchData = async()=>{
-        const response = await axios.get("http://localhost:3131/getalltasks")
+        const response = await axios.get("https://pern-todo-app-lmbs.onrender.com/getalltasks")
         const res = response.data
       setTasks(res)
 
@@ -31,7 +31,7 @@ function Tasks() {
 
     const deleteTask = async(id:number)=>{
       try {
-        await axios.delete(`http://localhost:3131/deletetask/${id}`)
+        await axios.delete(`https://pern-todo-app-lmbs.onrender.com/deletetask/${id}`)
 
         setTasks((prev) => prev.filter((task) => task.task_id !== id) )
       } catch (err) {
@@ -43,7 +43,7 @@ function Tasks() {
         if(!taskName || !taskDescription) return
 
         try {
-            const response =await axios.post("http://localhost:3131/addtask", {
+            const response =await axios.post("https://pern-todo-app-lmbs.onrender.com/addtask", {
              task : taskName,
              description : taskDescription
             })
@@ -60,7 +60,7 @@ function Tasks() {
         if (editingTaskId=== null || !editingTaskName || !editingTaskDescription ) return
 
         try {
-            const response = await axios.put(`http://localhost:3131/updatetask/${editingTaskId}`,{
+            const response = await axios.put(`https://pern-todo-app-lmbs.onrender.com/updatetask/${editingTaskId}`,{
                 task: editingTaskName,
                 description : editingTaskDescription
              
