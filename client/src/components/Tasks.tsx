@@ -43,16 +43,11 @@ function Tasks() {
         if(!taskName || !taskDescription) return
 
         try {
-            const response =await axios.post("https://pern-todo-app-lmbs.onrender.com/addtask", {
+            await axios.post("https://pern-todo-app-lmbs.onrender.com/addtask", {
              task : taskName,
              description : taskDescription
             })
-                const newTask = {
-      task_id: response.data.task_id,
-      task_name: response.data.task,
-      task_description: response.data.description
-    }
-               setTasks((prev)=>[...prev, newTask])
+             fetchData()
         setTaskName("")
         setTaskDescription("")
         
